@@ -1,4 +1,6 @@
 {
     "apiOrigin": "https://fleetbase-api-production-0a89e6b7.up.railway.app",
-    "setupTokenRequired": true
+    "setupTokenRequired": true,
+    "marketingOrigin": "https://hythe-fleetbase-website.vercel.app",
+    "demoIdentity": "demo@hythevc.test"
 }

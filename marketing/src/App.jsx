@@ -5,6 +5,7 @@ import Platform from './Platform.jsx';
 
 const consoleOrigin = import.meta.env.VITE_FLEETBASE_CONSOLE_URL || 'https://hythe-fleetbase.vercel.app';
 const signInUrl = new URL('/auth', consoleOrigin).href;
+const demoUrl = new URL('/auth?demo=1', consoleOrigin).href;
 const defaultLogo = '/fleetbase-logo.svg';
 const originalLogo = 'https://flb-assets.s3.ap-southeast-1.amazonaws.com/static/fleetbase-logo.png';
 
@@ -59,6 +60,7 @@ function Header({ logo, onIntegrations }) {
                 <nav className="desktop-nav" aria-label="Main navigation"><Links onIntegrations={onIntegrations} /></nav>
                 <div className="header-actions">
                     <a className="sign-in" href={signInUrl}>Sign in</a>
+                    <a className="demo-sign-in" href={demoUrl}>Demo sign-in</a>
                     <a className="button primary header-demo" href="#request-demo">Request a demo</a>
                     <button className="menu-toggle" id="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(value => !value)}>
                         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -68,6 +70,7 @@ function Header({ logo, onIntegrations }) {
             <nav id="mobile-nav" className="container mobile-nav" aria-label="Mobile navigation" hidden={!open}>
                 <Links onNavigate={close} onIntegrations={onIntegrations} />
                 <a href={signInUrl} onClick={close}>Sign in</a>
+                <a href={demoUrl} onClick={close}>Demo sign-in</a>
                 <a className="button primary" href="#request-demo" onClick={close}>Request a demo</a>
             </nav>
         </header>
@@ -140,7 +143,7 @@ export default function App() {
                 <Hero />
                 <div id="integrations" />
                 <Platform activeTab={activeTab} onTabChange={setActiveTab} consoleUrl={signInUrl} />
-                <DemoForm />
+                <DemoForm demoUrl={demoUrl} />
             </main>
             <Footer logo={logo} status={status} onIntegrations={showIntegrations} />
         </div>

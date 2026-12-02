@@ -87,9 +87,10 @@ h1, h2, h3, p { margin: 0; }
 :root[data-theme='light'] .brand img[src='/fleetbase-logo.svg'] { filter: brightness(.44) saturate(1.35); }
 .desktop-nav { justify-content: center; display: flex; gap: clamp(18px, 4.1vw, 64px); }
 .desktop-nav a, .header-actions a, .footer-row a { font-size: clamp(14px, 1.3vw, 20px); }
-.desktop-nav a, .sign-in, .footer-row nav a, .status-link { transition: color 150ms ease; }
-.desktop-nav a:hover, .sign-in:hover, .footer-row nav a:hover, .status-link:hover { color: var(--accent); }
+.desktop-nav a, .sign-in, .demo-sign-in, .footer-row nav a, .status-link { transition: color 150ms ease; }
+.desktop-nav a:hover, .sign-in:hover, .demo-sign-in:hover, .footer-row nav a:hover, .status-link:hover { color: var(--accent); }
 .header-actions { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 37px); }
+.demo-sign-in { white-space: nowrap; }
 .header-demo { min-height: 50px; padding-inline: 22px; }
 .menu-toggle, .mobile-nav { display: none; }
 
@@ -171,7 +172,9 @@ h1, h2, h3, p { margin: 0; }
     line-height: 1.43;
     letter-spacing: -.028em;
 }
-.route-motif { color: var(--accent); width: min(305px, 68%); display: block; margin-top: clamp(48px, 8.1vw, 122px); }
+.demo-access { margin-top: 20px; color: var(--accent); }
+.demo-access:hover { color: var(--text); }
+.route-motif { color: var(--accent); width: min(305px, 68%); display: block; margin-top: clamp(27px, 4.5vw, 68px); }
 .demo-form { position: relative; padding: clamp(23px, 2.6vw, 40px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 .demo-form fieldset { display: grid; gap: clamp(20px, 1.63vw, 25px); border: 0; margin: 0; padding: 0; min-width: 0; }
 .form-row { display: grid; gap: clamp(12px, 2vw, 32px); grid-template-columns: 1fr 1fr; }
@@ -225,7 +228,7 @@ h1, h2, h3, p { margin: 0; }
     .footer-row { gap: 35px; }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 860px) {
     .container { width: calc(100% - 44px); }
     .header-row { min-height: 68px; display: flex; justify-content: space-between; }
     .desktop-nav, .header-actions > a { display: none; }

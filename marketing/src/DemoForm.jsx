@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CircleCheck } from 'lucide-react';
+import { ArrowRight, CircleCheck } from 'lucide-react';
 
 const errorMessages = {
     422: 'Check the details you entered and try again.',
@@ -7,7 +7,7 @@ const errorMessages = {
 };
 const requestError = 'We couldn’t submit your request. Please try again.';
 
-export default function DemoForm() {
+export default function DemoForm({ demoUrl }) {
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
 
@@ -45,6 +45,7 @@ export default function DemoForm() {
             <div className="demo-intro">
                 <h2 id="demo-title">See Fleetbase in action.</h2>
                 <p>Tell us a little about your fleet. We’ll follow up to arrange a walkthrough.</p>
+                <a className="text-action demo-access" href={demoUrl}>Sign in with demo credentials <ArrowRight aria-hidden="true" /></a>
                 <svg className="route-motif" viewBox="0 0 312 56" fill="none" aria-hidden="true">
                     <path d="M9 12h114c34 0 29 31 59 31h121" stroke="currentColor" strokeWidth="2" />
                     <circle cx="9" cy="12" r="5.5" fill="var(--bg)" stroke="currentColor" strokeWidth="3" />

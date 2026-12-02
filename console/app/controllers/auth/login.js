@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import pathToRoute from '@fleetbase/ember-core/utils/path-to-route';
+import config from '@fleetbase/console/config/environment';
 
 export default class AuthLoginController extends Controller {
     @controller('auth.forgot-password') forgotPasswordController;
@@ -13,6 +14,14 @@ export default class AuthLoginController extends Controller {
     @service intl;
     @service fetch;
     @service oauth;
+
+    queryParams = ['demo'];
+
+    @tracked demo = null;
+
+    get marketingUrl() {
+        return config.APP.marketingUrl;
+    }
 
     /**
      * Whether or not to remember the users session

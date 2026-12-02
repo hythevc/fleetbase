@@ -2,6 +2,8 @@
 
 The marketing site is deployed separately from the Fleetbase console. It uses the console's logo, Inter typography, colors, and production branding response. Sign-in opens the existing console.
 
+Demo sign-in opens the same console with `?demo=1`, which selects the Fleetbase Demo sign-in view. Request a demo opens the contact form for a guided walkthrough.
+
 ## Run locally
 
 ```sh
