@@ -25,6 +25,8 @@ module.exports = function (environment) {
             autoboot: true,
             extensions: asArray(getenv('EXTENSIONS')),
             setupTokenRequired: false,
+            marketingUrl: getenv('FLEETBASE_MARKETING_ORIGIN'),
+            demoIdentity: getenv('FLEETBASE_DEMO_IDENTITY'),
             disableRuntimeConfig: toBoolean(getenv('DISABLE_RUNTIME_CONFIG', environment === 'production')),
             disableFleetbaseAttribution: toBoolean(getenv('DISABLE_FLEETBASE_ATTRIBUTION', false)),
         },

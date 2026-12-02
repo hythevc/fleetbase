@@ -1,6 +1,7 @@
 import Route from '@ember/routing/route';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import config from '@fleetbase/console/config/environment';
 import removeBootLoader from '../../utils/remove-boot-loader';
 
 export default class AuthLoginRoute extends Route {
@@ -9,6 +10,35 @@ export default class AuthLoginRoute extends Route {
     @service installation;
     @service router;
     @service oauth;
+
+    queryParams = { demo: { refreshModel: true } };
+
+    isDemoLogin = false;
+
+    setupController(controller, model, transition) {
+        super.setupController(controller, model, transition);
+        const demoIdentity = config.APP.demoIdentity;
+        const isDemoLogin = Boolean(demoIdentity) && transition.to.queryParams.demo === '1';
+
+        if (isDemoLogin !== this.isDemoLogin) {
+            controller.identity = isDemoLogin ? demoIdentity : null;
+            controller.password = null;
+        }
+
+        this.isDemoLogin = isDemoLogin;
+    }
+
+    resetController(controller, isExiting) {
+        super.resetController(controller, isExiting);
+        if (isExiting) {
+            controller.demo = null;
+            if (this.isDemoLogin) {
+                controller.identity = null;
+                controller.password = null;
+                this.isDemoLogin = false;
+            }
+        }
+    }
 
     @action activate() {
         removeBootLoader();

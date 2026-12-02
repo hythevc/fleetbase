@@ -10,6 +10,8 @@ const RUNTIME_CONFIG_MAP = {
     API_HOST: 'API.host',
     API_NAMESPACE: 'API.namespace',
     SETUP_TOKEN_REQUIRED: 'APP.setupTokenRequired',
+    MARKETING_URL: 'APP.marketingUrl',
+    DEMO_IDENTITY: 'APP.demoIdentity',
     SOCKETCLUSTER_AUTO_CONNECT: 'socket.autoConnect',
     SOCKETCLUSTER_PATH: 'socket.path',
     SOCKETCLUSTER_HOST: 'socket.hostname',
