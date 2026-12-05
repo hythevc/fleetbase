@@ -1,6 +1,50 @@
-{{page-title "Dashboard"}}
+{{page-title "Operations overview"}}
 <Layout::Section::Body class="overflow-y-scroll h-full">
     <TwoFaEnforcementAlert />
+    <section class="fleetbase-home-overview" aria-labelledby="fleetbase-home-title">
+        <div class="fleetbase-home-intro">
+            <div>
+                {{#if this.companyName}}
+                    <p class="fleetbase-home-company">{{this.companyName}}</p>
+                {{/if}}
+                <h1 id="fleetbase-home-title">Operations overview</h1>
+                <p class="fleetbase-home-description">Open your workspace tools and keep the metrics you rely on in view.</p>
+            </div>
+            <div class="fleetbase-home-actions">
+                {{#if this.marketingUrl}}
+                    <a class="fleetbase-home-website" href={{this.marketingUrl}}>Fleetbase website</a>
+                {{/if}}
+                {{#if this.canReviewFailedOrders}}
+                    <LinkTo @route={{this.ordersRoute}} @query={{hash status="failed" layout="table" page=1}} class="fleetbase-home-exceptions">
+                        <FaIcon @icon="circle-exclamation" aria-hidden="true" />
+                        Review failed orders
+                        <FaIcon @icon="arrow-right" aria-hidden="true" />
+                    </LinkTo>
+                {{/if}}
+            </div>
+        </div>
+
+        {{#if this.workflowLinks.length}}
+            <nav aria-label="Workspace shortcuts">
+                <ul class="fleetbase-home-shortcuts" role="list">
+                    {{#each this.workflowLinks as |workflow|}}
+                        <li>
+                            <LinkTo @route={{or workflow.route workflow.shortcut}} @query={{or workflow.query (hash)}} class="fleetbase-home-shortcut">
+                                <span class="fleetbase-home-shortcut-icon">
+                                    <FaIcon @icon={{workflow.icon}} aria-hidden="true" />
+                                </span>
+                                <span class="fleetbase-home-shortcut-copy">
+                                    <strong>{{workflow.title}}</strong>
+                                    <span>{{workflow.description}}</span>
+                                </span>
+                                <FaIcon @icon="arrow-right" class="fleetbase-home-shortcut-arrow" aria-hidden="true" />
+                            </LinkTo>
+                        </li>
+                    {{/each}}
+                </ul>
+            </nav>
+        {{/if}}
+    </section>
     <RegistryYield @registry="console:home:before-dashboard" as |RegistryComponent|>
         <RegistryComponent @controller={{this}} @position="before-dashboard" />
     </RegistryYield>
