@@ -1,0 +1,168 @@
+.fleetbase-home-overview {
+    --home-page: #f6f9fd;
+    --home-surface: #fff;
+    --home-text: #101a28;
+    --home-muted: #43566f;
+    --home-border: #becada;
+    --home-accent: #1c6cc7;
+    --home-accent-surface: #e8f1fc;
+
+    padding: clamp(1.5rem, 3vw, 2.5rem) 2.5rem;
+    border-bottom: 1px solid var(--home-border);
+    background: var(--home-page);
+    color: var(--home-text);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+body[data-theme='dark'] .fleetbase-home-overview {
+    --home-page: #0b111b;
+    --home-surface: #111b2a;
+    --home-text: #f4f7fc;
+    --home-muted: #aab9cf;
+    --home-border: #33445b;
+    --home-accent: #4391ea;
+    --home-accent-surface: #182b44;
+}
+
+.fleetbase-home-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.fleetbase-home-company {
+    margin-bottom: 0.375rem;
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#fleetbase-home-title {
+    color: var(--home-text);
+    font-size: clamp(1.625rem, 3vw, 2.625rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.fleetbase-home-description {
+    margin-top: 0.5rem;
+    color: var(--home-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.fleetbase-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+.fleetbase-home-website {
+    padding-block: 0.5rem;
+    color: var(--home-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.fleetbase-home-website:hover {
+    color: var(--home-text);
+}
+
+.fleetbase-home-exceptions {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--home-border);
+    border-radius: 8px;
+    background: var(--home-surface);
+    color: var(--home-text);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.fleetbase-home-exceptions svg {
+    color: var(--home-accent);
+}
+
+.fleetbase-home-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+.fleetbase-home-shortcut {
+    display: grid;
+    height: 100%;
+    min-height: 5.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.625rem;
+    padding: 0.875rem;
+    border: 1px solid var(--home-border);
+    border-radius: 14px;
+    background: var(--home-surface);
+    color: var(--home-text);
+    text-decoration: none;
+}
+
+.fleetbase-home-shortcut-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--home-accent-surface);
+    color: var(--home-accent);
+}
+
+.fleetbase-home-shortcut-copy {
+    display: grid;
+    gap: 0.25rem;
+    line-height: 1.4;
+}
+
+.fleetbase-home-shortcut-copy strong {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.fleetbase-home-shortcut-copy span {
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+}
+
+.fleetbase-home-shortcut-arrow {
+    margin-top: 0.25rem;
+    color: var(--home-muted);
+    font-size: 0.75rem;
+}
+
+.fleetbase-home-overview :is(.fleetbase-home-exceptions, .fleetbase-home-shortcut):hover {
+    border-color: var(--home-accent);
+    color: var(--home-text);
+    text-decoration: none;
+}
+
+.fleetbase-home-overview :is(.fleetbase-home-exceptions, .fleetbase-home-shortcut, .fleetbase-home-website):focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+}
+
+@media (width <= 767px) {
+    .fleetbase-home-overview {
+        padding-inline: 1rem;
+    }
+}

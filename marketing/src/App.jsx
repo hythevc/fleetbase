@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Boxes, MapPin, Menu, Route, X } from 'lucide-react';
 import DemoForm from './DemoForm.jsx';
 import Platform from './Platform.jsx';
 
@@ -39,7 +39,7 @@ function Links({ onNavigate, onIntegrations }) {
     return (
         <>
             <a href="#platform" onClick={onNavigate}>Platform</a>
-            <a href="#how-it-works" onClick={onNavigate}>How it works</a>
+            <a href="#workflows" onClick={onNavigate}>Workflows</a>
             <a href="#integrations" onClick={() => { onIntegrations(); onNavigate?.(); }}>Integrations</a>
         </>
     );
@@ -81,16 +81,50 @@ function Hero() {
     return (
         <section className="container hero" aria-labelledby="hero-title">
             <div className="hero-copy">
-                <h1 id="hero-title"><span>Fleet</span>{' '}<span>operations,</span>{' '}<span>in one place.</span></h1>
-                <p>Plan routes, assign work, and manage your fleet from one connected workspace.</p>
+                <h1 id="hero-title">Clarity from order to delivery.</h1>
+                <p>Plan, dispatch, and track work in one logistics workspace.</p>
                 <div className="hero-actions">
                     <a className="button primary" href="#request-demo">Request a demo</a>
-                    <a className="text-action" href="#platform">Explore the platform <ArrowRight aria-hidden="true" /></a>
+                    <a className="button secondary" href="#workflows">Explore workflows <ArrowRight size={17} aria-hidden="true" /></a>
                 </div>
             </div>
             <div className="hero-photo">
-                <img src="/freight-terminal.webp" width="1536" height="1024" alt="Blue freight truck traveling through a container terminal at dusk" fetchPriority="high" />
+                <img src="/logistics-terminal.webp" width="1800" height="750" alt="Aerial view of trucks lined up at a logistics terminal" fetchPriority="high" />
+                <div className="hero-dispatch" role="group" aria-label="Sample dispatch board">
+                    <div className="hero-dispatch-heading">
+                        <span className="workflow-icon"><Route size={19} aria-hidden="true" /></span>
+                        <div><h2>Dispatch board</h2><p>Sample workspace</p></div>
+                    </div>
+                    <ul>
+                        <li><span>FB-1042</span><span className="dispatch-state in-transit">In transit</span></li>
+                        <li><span>FB-1043</span><span className="dispatch-state assigned">Assigned</span></li>
+                        <li><span>FB-1044</span><span className="dispatch-state">Planning</span></li>
+                    </ul>
+                </div>
             </div>
+        </section>
+    );
+}
+
+const workflows = [
+    { title: 'Manage orders', description: 'Bring orders in by spreadsheet or API. Define the steps each order follows from intake to delivery.', icon: Boxes },
+    { title: 'Dispatch and route', description: 'Assign drivers, plan routes, and use Radar to see which jobs need attention.', icon: Route },
+    { title: 'Keep customers informed', description: 'Share shipment status and capture proof of delivery. Give customers a portal for their orders.', icon: MapPin },
+];
+
+function Workflows() {
+    return (
+        <section className="container workflow-section" id="workflows" aria-labelledby="workflows-title">
+            <h2 id="workflows-title">Operate from one workspace.</h2>
+            <ul className="workflow-grid">
+                {workflows.map(({ title, description, icon: Icon }) => (
+                    <li key={title} className="workflow-card">
+                        <span className="workflow-icon"><Icon size={22} aria-hidden="true" /></span>
+                        <h3>{title}</h3>
+                        <p>{description}</p>
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }
@@ -141,6 +175,7 @@ export default function App() {
             <Header logo={logo} onIntegrations={showIntegrations} />
             <main id="main">
                 <Hero />
+                <Workflows />
                 <div id="integrations" />
                 <Platform activeTab={activeTab} onTabChange={setActiveTab} consoleUrl={signInUrl} />
                 <DemoForm demoUrl={demoUrl} />
