@@ -96,9 +96,9 @@ function Hero() {
                         <div><h2>Dispatch board</h2><p>Sample workspace</p></div>
                     </div>
                     <ul>
-                        <li><span>FB-1042</span><span className="dispatch-state in-transit">In transit</span></li>
-                        <li><span>FB-1043</span><span className="dispatch-state assigned">Assigned</span></li>
-                        <li><span>FB-1044</span><span className="dispatch-state">Planning</span></li>
+                        <li><span>FB-1042</span><span className="dispatch-state active">Started</span></li>
+                        <li><span>FB-1043</span><span className="dispatch-state active">Dispatched</span></li>
+                        <li><span>FB-1044</span><span className="dispatch-state">Created</span></li>
                     </ul>
                 </div>
             </div>
@@ -177,7 +177,7 @@ export default function App() {
                 <Hero />
                 <Workflows />
                 <div id="integrations" />
-                <Platform activeTab={activeTab} onTabChange={setActiveTab} consoleUrl={signInUrl} />
+                <Platform activeTab={activeTab} onTabChange={setActiveTab} consoleUrl={signInUrl} demoUrl={demoUrl} />
                 <DemoForm demoUrl={demoUrl} />
             </main>
             <Footer logo={logo} status={status} onIntegrations={showIntegrations} />

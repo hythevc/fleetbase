@@ -243,6 +243,104 @@
     --status-color: color-mix(in srgb, var(--muted), var(--text) 34%);
 }
 
+.platform-status--red {
+    --status-color: var(--red);
+}
+
+.orders-preview .platform-pane-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(0.55rem, 1.3vw, 1.25rem);
+}
+
+.orders-preview-count {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.orders-preview-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 0.55fr);
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.orders-preview-controls label {
+    display: grid;
+    min-width: 0;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.orders-preview-field {
+    position: relative;
+    display: block;
+}
+
+.orders-preview-field svg {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.orders-preview-field input,
+.orders-preview-field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem 0.55rem 2.15rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 450;
+}
+
+.orders-preview-field input::placeholder { color: var(--muted); }
+.orders-preview-select svg { right: 0.75rem; left: auto; }
+.orders-preview-field select { appearance: none; padding: 0.55rem 2.15rem 0.55rem 0.75rem; }
+
+.orders-preview-table {
+    margin-top: 0.75rem;
+    font-size: clamp(0.8125rem, 1.1vw, 1rem);
+}
+
+.orders-preview-table th,
+.orders-preview-table td { padding-inline: clamp(0.35rem, 1.05vw, 0.9rem); }
+.orders-preview-table th[scope='row'] { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orders-preview-table .platform-status { gap: 0.4rem; padding-inline: 0.5rem; }
+
+.orders-preview-table .orders-preview-empty {
+    padding: 1.5rem 0.5rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.orders-preview-empty button {
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .platform-timeline {
     --marker-size: clamp(1.5rem, 2.6vw, 2.5rem);
     --step-gap: clamp(1.25rem, 2.3vw, 2.25rem);
@@ -395,4 +493,9 @@
         border-top: 1px solid var(--border);
         border-left: 0;
     }
+}
+
+@media (max-width: 29rem) {
+    .orders-preview-controls { grid-template-columns: minmax(0, 1fr); }
+    .orders-preview-count { padding-inline: 0.35rem; }
 }

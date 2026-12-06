@@ -1,28 +1,22 @@
 import * as Tabs from '@radix-ui/react-tabs';
 import { ArrowRight, Check, Ellipsis, MapPin, Plug, Radio, Truck, Wrench } from 'lucide-react';
+import OrdersPreview from './OrdersPreview.jsx';
 import './platform.css';
 
 const workflows = [
     {
         id: 'dispatch',
-        label: 'Dispatch',
-        board: 'Dispatch board',
-        boardIcon: Truck,
-        columns: ['Shipment', 'Driver', 'Status'],
-        rows: [
-            { name: 'FB-1042', assignment: 'Ava Chen', status: 'In transit', tone: 'green' },
-            { name: 'FB-1043', assignment: 'Ken Tan', status: 'Assigned', tone: 'blue' },
-            { name: 'FB-1044', assignment: 'Mira Patel', status: 'Planning', tone: 'gray' },
-        ],
+        label: 'Orders',
         activity: 'Delivery route',
+        activityContext: 'Sample order FB-1042',
         activityIcon: MapPin,
         steps: [
             { name: 'Jurong depot', detail: 'Departed · 09:12' },
             { name: 'Marina Bay', detail: 'En route · ETA 09:38' },
             { name: 'Changi hub', detail: 'Scheduled · ETA 10:05' },
         ],
-        heading: 'Keep every assignment in view.',
-        description: 'From assigning a driver to checking delivery progress, work stays visible to the whole team.',
+        heading: 'Keep every order in view.',
+        description: 'Find an order, see what’s ready to dispatch, and follow a shipment through delivery.',
     },
     {
         id: 'fleet',
@@ -100,13 +94,16 @@ function Workspace({ workflow }) {
 }
 
 function Activity({ workflow }) {
-    const { id, activity: title, activityIcon: ActivityIcon, steps } = workflow;
+    const { id, activity: title, activityContext, activityIcon: ActivityIcon, steps } = workflow;
 
     return (
         <div className="platform-activity">
             <div className="platform-pane-header">
                 <span className="platform-icon"><ActivityIcon aria-hidden="true" /></span>
-                <h3 id={`platform-activity-${id}`}>{title}</h3>
+                <div>
+                    <h3 id={`platform-activity-${id}`}>{title}</h3>
+                    {activityContext && <p>{activityContext}</p>}
+                </div>
             </div>
             <ol className="platform-timeline" aria-labelledby={`platform-activity-${id}`}>
                 {steps.map(({ name, detail }, index) => (
@@ -123,7 +120,7 @@ function Activity({ workflow }) {
     );
 }
 
-export default function Platform({ activeTab, onTabChange, consoleUrl }) {
+export default function Platform({ activeTab, onTabChange, consoleUrl, demoUrl }) {
     return (
         <section id="platform" className="platform-section" aria-labelledby="platform-heading">
             <div className="container">
@@ -141,14 +138,14 @@ export default function Platform({ activeTab, onTabChange, consoleUrl }) {
                     {workflows.map((workflow) => (
                         <Tabs.Content key={workflow.id} className="platform-panel" value={workflow.id}>
                             <div className="platform-workspace">
-                                <Workspace workflow={workflow} />
+                                {workflow.id === 'dispatch' ? <OrdersPreview /> : <Workspace workflow={workflow} />}
                                 <Activity workflow={workflow} />
                             </div>
                             <div className="platform-outcome">
                                 <h3>{workflow.heading}</h3>
                                 <p>{workflow.description}</p>
-                                <a className="platform-console-link" href={consoleUrl}>
-                                    Open the console <ArrowRight aria-hidden="true" />
+                                <a className="platform-console-link" href={workflow.id === 'dispatch' ? demoUrl : consoleUrl}>
+                                    {workflow.id === 'dispatch' ? 'Try the Fleetbase demo' : 'Open the console'} <ArrowRight aria-hidden="true" />
                                 </a>
                             </div>
                         </Tabs.Content>

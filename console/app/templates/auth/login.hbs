@@ -5,11 +5,12 @@
     </a>
 {{/if}}
 
+<div class="fleetbase-auth-layout {{if this.marketingUrl 'fleetbase-auth-layout-branded'}}">
 <section class="fleetbase-auth-card" aria-labelledby="fleetbase-sign-in-title">
 <div>
-    <LinkTo @route="console" class="flex items-center justify-center">
-        <LogoIcon @brand={{@brand}} @size="12" class="rounded-md" />
-    </LinkTo>
+    <div class="fleetbase-auth-brand">
+        <img src="/images/fleetbase-logo-svg.svg" alt="Fleetbase" width="162" height="28" />
+    </div>
     <h1 id="fleetbase-sign-in-title" class="fleetbase-auth-title">
         {{t "auth.login.title"}}
     </h1>
@@ -54,15 +55,28 @@
         </div>
         <div>
             <label for="fleetbase-sign-in-password">{{t "auth.login.form.password-label"}}</label>
-            <Input
-                id="fleetbase-sign-in-password"
-                @value={{this.password}}
-                name="password"
-                @type="password"
-                autocomplete="current-password"
-                required
-                disabled={{this.isLoading}}
-            />
+            <div class="fleetbase-auth-password">
+                <Input
+                    id="fleetbase-sign-in-password"
+                    @value={{this.password}}
+                    name="password"
+                    @type={{this.passwordInputType}}
+                    autocomplete="current-password"
+                    spellcheck="false"
+                    autocapitalize="none"
+                    required
+                    disabled={{this.isLoading}}
+                />
+                <button
+                    type="button"
+                    class="fleetbase-auth-password-toggle"
+                    aria-label={{t (if this.showPassword "auth.login.form.hide-password" "auth.login.form.show-password")}}
+                    aria-controls="fleetbase-sign-in-password"
+                    {{on "click" this.togglePasswordVisibility}}
+                >
+                    {{t (if this.showPassword "auth.login.form.hide-password-short" "auth.login.form.show-password-short")}}
+                </button>
+            </div>
         </div>
     </div>
 
@@ -133,3 +147,10 @@
     </div>
 </form>
 </section>
+{{#if this.marketingUrl}}
+    <aside class="fleetbase-auth-scene" aria-hidden="true">
+        <img src="/images/fleetbase-terminal.webp" alt="" width="1800" height="750" loading="lazy" decoding="async" />
+        <p>{{t "auth.login.brand-line"}}</p>
+    </aside>
+{{/if}}
+</div>

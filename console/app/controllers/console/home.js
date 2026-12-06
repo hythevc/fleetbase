@@ -79,4 +79,16 @@ export default class ConsoleHomeController extends Controller {
     get canReviewFailedOrders() {
         return this.workflowLinks.some((workflow) => workflow.route === ORDERS_ROUTE);
     }
+
+    get canCreateOrders() {
+        return this.abilities.can('fleet-ops create order');
+    }
+
+    get canViewOrders() {
+        return this.abilities.can('fleet-ops view order');
+    }
+
+    get canViewOrderDrivers() {
+        return this.abilities.can('fleet-ops view driver');
+    }
 }

@@ -166,8 +166,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .hero-dispatch li:last-child { padding-bottom: 0; }
 .dispatch-state { border-radius: 5px; background: var(--surface-raised); padding: 4px 7px; color: var(--muted); font-size: 11px; white-space: nowrap; }
-.dispatch-state.in-transit { color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--surface)); }
-.dispatch-state.assigned { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.dispatch-state.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
 
 .workflow-section { padding-block: clamp(44px, 4.15vw, 60px) clamp(38px, 5vw, 66px); }
 .workflow-section h2 { font-size: clamp(33px, 4.1vw, 60px); font-weight: 730; letter-spacing: -.06em; line-height: 1.07; text-align: center; }

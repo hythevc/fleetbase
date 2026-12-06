@@ -18,9 +18,18 @@ export default class AuthLoginController extends Controller {
     queryParams = ['demo'];
 
     @tracked demo = null;
+    @tracked showPassword = false;
 
     get marketingUrl() {
         return config.APP.marketingUrl;
+    }
+
+    get passwordInputType() {
+        return this.showPassword ? 'text' : 'password';
+    }
+
+    @action togglePasswordVisibility() {
+        this.showPassword = !this.showPassword;
     }
 
     /**
