@@ -166,3 +166,280 @@ body[data-theme='dark'] .fleetbase-home-overview {
         padding-inline: 1rem;
     }
 }
+
+.fleetbase-home-orders {
+    --orders-positive: #176942;
+    --orders-negative: #a7312c;
+    --orders-primary: #1c6cc7;
+
+    margin-top: 1.5rem;
+    border: 1px solid var(--home-border);
+    border-radius: 14px;
+    background: var(--home-surface);
+}
+
+body[data-theme='dark'] .fleetbase-home-orders {
+    --orders-positive: #73e5ad;
+    --orders-negative: #ffada9;
+}
+
+.fleetbase-home-orders-header,
+.fleetbase-home-order-toolbar,
+.fleetbase-home-order-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+}
+
+.fleetbase-home-orders-header h2 {
+    color: var(--home-text);
+    font-size: 1.375rem;
+    font-weight: 720;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.fleetbase-home-orders-header p {
+    margin-top: 0.3rem;
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.fleetbase-home-order-toolbar {
+    padding-top: 0;
+}
+
+.fleetbase-home-order-search,
+.fleetbase-home-order-refine,
+.fleetbase-home-order-pages {
+    display: flex;
+    min-width: 0;
+    gap: 0.5rem;
+}
+
+.fleetbase-home-order-search {
+    flex: 1 1 20rem;
+    max-width: 32rem;
+}
+
+.fleetbase-home-order-refine {
+    flex-wrap: wrap;
+}
+
+.fleetbase-home-order-toolbar input,
+.fleetbase-home-order-toolbar select,
+.fleetbase-home-order-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--home-border);
+    border-radius: 8px;
+    background: var(--home-surface);
+    color: var(--home-text);
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+.fleetbase-home-order-toolbar input {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.fleetbase-home-order-toolbar input::placeholder {
+    color: var(--home-muted);
+}
+
+.fleetbase-home-order-toolbar select {
+    min-width: 0;
+    padding-right: 2rem;
+    color-scheme: light;
+}
+
+body[data-theme='dark'] .fleetbase-home-order-toolbar select {
+    color-scheme: dark;
+}
+
+.fleetbase-home-order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.fleetbase-home-order-btn-primary {
+    border-color: var(--orders-primary);
+    background: var(--orders-primary);
+    color: #fff;
+}
+
+.fleetbase-home-order-btn:disabled,
+.fleetbase-home-order-btn[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.fleetbase-home-order-btn:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--home-accent);
+    color: var(--home-accent);
+    text-decoration: none;
+}
+
+.fleetbase-home-order-btn-primary:hover:not(:disabled) {
+    background: #185eac;
+    color: #fff;
+}
+
+.fleetbase-home-orders :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+}
+
+.fleetbase-home-order-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--home-text);
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.fleetbase-home-order-table :is(th, td) {
+    min-width: 0;
+    padding: 0.625rem 1.25rem;
+    border-top: 1px solid var(--home-border);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.fleetbase-home-order-table thead {
+    background: var(--home-page);
+    color: var(--home-muted);
+}
+
+.fleetbase-home-order-table thead th {
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+.fleetbase-home-order-table thead th:first-child {
+    width: 34%;
+}
+
+.fleetbase-home-order-table thead th:nth-child(2) {
+    width: 23%;
+}
+
+.fleetbase-home-order-link,
+.fleetbase-home-order-reference {
+    font-weight: 700;
+}
+
+.fleetbase-home-order-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--home-accent);
+}
+
+.fleetbase-home-order-link svg {
+    flex: none;
+    font-size: 0.75rem;
+}
+
+.fleetbase-home-order-link:hover {
+    color: var(--home-accent);
+    text-decoration: underline;
+}
+
+.fleetbase-home-order-tracking,
+.fleetbase-home-order-mobile {
+    display: block;
+    color: var(--home-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.fleetbase-home-order-mobile {
+    display: none;
+}
+
+.fleetbase-home-order-status {
+    --order-status-color: var(--home-muted);
+
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--order-status-color) 11%, var(--home-surface));
+    color: var(--order-status-color);
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+.fleetbase-home-order-status-success {
+    --order-status-color: var(--orders-positive);
+}
+
+.fleetbase-home-order-status-danger {
+    --order-status-color: var(--orders-negative);
+}
+
+.fleetbase-home-order-status-active {
+    --order-status-color: var(--home-accent);
+}
+
+.fleetbase-home-order-state {
+    display: flex;
+    min-height: 7rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border-top: 1px solid var(--home-border);
+    color: var(--home-muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.fleetbase-home-order-footer {
+    min-height: 3rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--home-border);
+    color: var(--home-muted);
+    font-size: 0.8125rem;
+}
+
+.fleetbase-home-order-pages {
+    margin-left: auto;
+}
+
+@media (width <= 620px) {
+    .fleetbase-home-orders-header,
+    .fleetbase-home-order-toolbar,
+    .fleetbase-home-order-footer {
+        padding-inline: 0.75rem;
+    }
+
+    .fleetbase-home-order-table :is(th, td) {
+        padding-inline: 0.75rem;
+    }
+
+    .fleetbase-home-order-table thead th:first-child,
+    .fleetbase-home-order-table thead th:nth-child(2) {
+        width: auto;
+    }
+
+    .fleetbase-home-order-table .fleetbase-home-order-desktop {
+        display: none;
+    }
+
+    .fleetbase-home-order-mobile {
+        display: block;
+    }
+}

@@ -23,6 +23,7 @@ export default class AuthLoginRoute extends Route {
         if (isDemoLogin !== this.isDemoLogin) {
             controller.identity = isDemoLogin ? demoIdentity : null;
             controller.password = null;
+            controller.showPassword = false;
         }
 
         this.isDemoLogin = isDemoLogin;
@@ -32,6 +33,7 @@ export default class AuthLoginRoute extends Route {
         super.resetController(controller, isExiting);
         if (isExiting) {
             controller.demo = null;
+            controller.showPassword = false;
             if (this.isDemoLogin) {
                 controller.identity = null;
                 controller.password = null;

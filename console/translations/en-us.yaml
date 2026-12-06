@@ -611,6 +611,7 @@ auth:
   login:
     title: Sign in to your account
     back-to-website: Back to Fleetbase website
+    brand-line: Clarity from order to delivery.
     no-identity-notification: Did you forget to enter your email?
     no-password-notification: Did you forget to enter your password?
     unverified-notification: Your account needs to be verified to proceed.
@@ -622,6 +623,10 @@ auth:
     form:
       email-label: Email address
       password-label: Password
+      show-password: Show password
+      hide-password: Hide password
+      show-password-short: Show
+      hide-password-short: Hide
       remember-me-label: Remember me
       forgot-password-label: Forgot your password?
       sign-in-button: Sign in

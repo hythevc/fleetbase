@@ -8,7 +8,7 @@
                     <p class="fleetbase-home-company">{{this.companyName}}</p>
                 {{/if}}
                 <h1 id="fleetbase-home-title">Operations overview</h1>
-                <p class="fleetbase-home-description">Open your workspace tools and keep the metrics you rely on in view.</p>
+                <p class="fleetbase-home-description">Manage order intake, review delivery status, and open the tools your team uses.</p>
             </div>
             <div class="fleetbase-home-actions">
                 {{#if this.marketingUrl}}
@@ -23,6 +23,10 @@
                 {{/if}}
             </div>
         </div>
+
+        {{#if this.canReviewFailedOrders}}
+            <OrderWorkbench @canCreate={{this.canCreateOrders}} @canView={{this.canViewOrders}} @canViewDrivers={{this.canViewOrderDrivers}} />
+        {{/if}}
 
         {{#if this.workflowLinks.length}}
             <nav aria-label="Workspace shortcuts">

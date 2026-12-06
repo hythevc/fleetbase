@@ -22,6 +22,85 @@ body[data-theme='dark'] .fleetbase-auth-shell {
     --auth-accent: #4391ea;
 }
 
+.fleetbase-auth-container {
+    width: 100%;
+    max-width: 28rem;
+}
+
+.fleetbase-auth-brand {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+}
+
+.fleetbase-auth-brand img {
+    width: 10.125rem;
+    height: auto;
+}
+
+body[data-theme='light'] .fleetbase-auth-brand img {
+    filter: brightness(0.55) saturate(1.25);
+}
+
+.fleetbase-auth-scene {
+    display: none;
+}
+
+@media (min-width: 56rem) {
+    .fleetbase-auth-container:has(.fleetbase-auth-layout-branded) {
+        max-width: 69rem;
+    }
+
+    .fleetbase-auth-layout-branded {
+        display: grid;
+        grid-template-columns: minmax(22rem, 0.85fr) minmax(0, 1fr);
+        gap: 1.125rem;
+    }
+
+    .fleetbase-auth-scene {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        padding: clamp(1.75rem, 3.65vw, 3rem);
+        border: 1px solid var(--auth-border);
+        border-radius: 14px;
+        background: #111b2a;
+    }
+
+    .fleetbase-auth-scene::before,
+    .fleetbase-auth-scene img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .fleetbase-auth-scene::before {
+        z-index: 0;
+        background: linear-gradient(0deg, rgb(8 15 26 / 92%), rgb(8 15 26 / 15%) 65%);
+        content: '';
+    }
+
+    .fleetbase-auth-scene img {
+        object-fit: cover;
+        object-position: 34% center;
+    }
+
+    .fleetbase-auth-scene p {
+        position: relative;
+        max-width: 18ch;
+        color: #f4f7fc;
+        font-size: clamp(2.2rem, 3.9vw, 4rem);
+        font-weight: 720;
+        line-height: 1;
+        letter-spacing: -0.06em;
+        text-wrap: balance;
+    }
+}
+
 .fleetbase-auth-return {
     display: inline-flex;
     align-items: center;
@@ -47,7 +126,7 @@ body[data-theme='dark'] .fleetbase-auth-shell {
     font-weight: 750;
     line-height: 1.15;
     letter-spacing: -0.045em;
-    text-align: center;
+    text-align: left;
     text-wrap: balance;
 }
 
@@ -75,6 +154,26 @@ body[data-theme='dark'] .fleetbase-auth-shell {
     font-size: 1rem;
 }
 
+.fleetbase-auth-password {
+    position: relative;
+}
+
+.fleetbase-auth-password input {
+    padding-inline-end: 4.5rem;
+}
+
+.fleetbase-auth-password-toggle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0.25rem;
+    min-width: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: 8px;
+    color: var(--auth-accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
 .fleetbase-auth-help,
 .fleetbase-auth-return:hover {
     color: var(--auth-accent);
@@ -84,7 +183,7 @@ body[data-theme='dark'] .fleetbase-auth-shell {
     text-decoration: underline;
 }
 
-.fleetbase-auth-shell :is(.fleetbase-auth-return, .fleetbase-auth-help, .fleetbase-auth-fields input, .fleetbase-auth-submit):focus-visible {
+.fleetbase-auth-shell :is(.fleetbase-auth-return, .fleetbase-auth-help, .fleetbase-auth-fields input, .fleetbase-auth-password-toggle, .fleetbase-auth-submit):focus-visible {
     outline: 2px solid var(--auth-accent);
     outline-offset: 3px;
 }
