@@ -1,0 +1,151 @@
+<section class="fleetbase-home-orders" aria-labelledby="fleetbase-home-orders-title">
+    <header class="fleetbase-home-orders-header">
+        <div>
+            <h2 id="fleetbase-home-orders-title">Orders</h2>
+            <p>{{if @canCreate "Start a new order or check what’s happening with an existing delivery." "Search your orders and check current delivery status."}}</p>
+        </div>
+        {{#if @canCreate}}
+            <LinkTo @route="console.fleet-ops.operations.orders.index.new" class="fleetbase-home-order-btn fleetbase-home-order-btn-primary">
+                <FaIcon @icon="plus" aria-hidden="true" />
+                New order
+            </LinkTo>
+        {{/if}}
+    </header>
+
+    <div class="fleetbase-home-order-toolbar">
+        <form class="fleetbase-home-order-search" {{on "submit" this.search}}>
+            <label for="fleetbase-home-order-search" class="sr-only">Search orders by order ID or tracking number</label>
+            <input
+                type="search"
+                id="fleetbase-home-order-search"
+                placeholder="Order ID or tracking number"
+                maxlength="191"
+                value={{this.searchInput}}
+                {{on "input" this.updateSearch}}
+            />
+            <button type="submit" class="fleetbase-home-order-btn">Search</button>
+        </form>
+
+        <div class="fleetbase-home-order-refine">
+            <label for="fleetbase-home-order-status" class="sr-only">Order status</label>
+            <select id="fleetbase-home-order-status" value={{this.status}} {{on "change" this.filterStatus}}>
+                {{#each this.statusFilters as |filter|}}
+                    <option value={{filter.value}} selected={{eq this.status filter.value}}>{{filter.label}}</option>
+                {{/each}}
+            </select>
+            <button type="button" class="fleetbase-home-order-btn" disabled={{this.load.isRunning}} {{on "click" (perform this.load)}}>
+                <FaIcon @icon="rotate" aria-hidden="true" />
+                Refresh
+            </button>
+            {{#if this.hasFilters}}
+                <button type="button" class="fleetbase-home-order-btn" {{on "click" this.clearFilters}}>Clear filters</button>
+            {{/if}}
+        </div>
+    </div>
+
+    {{#if this.load.isRunning}}
+        <div class="fleetbase-home-order-state" role="status">
+            <p>Loading orders…</p>
+        </div>
+    {{else if this.hasError}}
+        <div class="fleetbase-home-order-state">
+            <p role="alert">Couldn’t load orders. Try again.</p>
+            <button type="button" class="fleetbase-home-order-btn" {{on "click" (perform this.load)}}>Retry</button>
+        </div>
+    {{else if this.orders.length}}
+        <table class="fleetbase-home-order-table" aria-labelledby="fleetbase-home-orders-title">
+            <thead>
+                <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="fleetbase-home-order-desktop">Driver</th>
+                    <th scope="col" class="fleetbase-home-order-desktop">Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each this.orders key="key" as |order|}}
+                    <tr>
+                        <th scope="row">
+                            {{#if (and @canView order.publicId)}}
+                                <LinkTo
+                                    @route="console.fleet-ops.operations.orders.index.details"
+                                    @model={{order.publicId}}
+                                    @query={{hash status="" page=1}}
+                                    class="fleetbase-home-order-link"
+                                >
+                                    {{order.reference}}
+                                    <FaIcon @icon="arrow-right" aria-hidden="true" />
+                                </LinkTo>
+                            {{else}}
+                                <span class="fleetbase-home-order-reference">{{order.reference}}</span>
+                            {{/if}}
+                            {{#if order.tracking}}
+                                <span class="fleetbase-home-order-tracking">{{order.tracking}}</span>
+                            {{/if}}
+                            <span class="fleetbase-home-order-mobile">Driver: {{order.driver}}</span>
+                        </th>
+                        <td>
+                            <span class="fleetbase-home-order-status fleetbase-home-order-status-{{order.statusTone}}">{{order.statusText}}</span>
+                        </td>
+                        <td class="fleetbase-home-order-desktop">{{order.driver}}</td>
+                        <td class="fleetbase-home-order-desktop">
+                            {{#if order.updatedAt}}
+                                <time datetime={{order.updatedAt}}>{{format-date order.updatedAt month="short" day="numeric" hour="numeric" minute="2-digit"}}</time>
+                            {{else}}
+                                <span>Unavailable</span>
+                            {{/if}}
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    {{else}}
+        <div class="fleetbase-home-order-state" role="status">
+            {{#if this.hasPreviousPage}}
+                <p>No orders on this page.</p>
+            {{else if this.hasFilters}}
+                <p>No orders match your search and status filters.</p>
+            {{else}}
+                <p>No orders yet.</p>
+                {{#if @canCreate}}
+                    <p>Select New order to start a delivery.</p>
+                {{/if}}
+            {{/if}}
+        </div>
+    {{/if}}
+
+    <footer class="fleetbase-home-order-footer">
+        <p role="status">
+            {{#unless (or this.load.isRunning this.hasError)}}
+                {{#if this.hasTotal}}
+                    {{#if this.orders.length}}
+                        {{format-number this.meta.from}}–{{format-number this.meta.to}} of
+                    {{/if}}
+                    {{format-number this.meta.total}}
+                    {{if (eq this.meta.total 1) "order" "orders"}}
+                {{else}}
+                    {{format-number this.orders.length}}
+                    {{if (eq this.orders.length 1) "order shown" "orders shown"}}
+                {{/if}}
+            {{/unless}}
+        </p>
+        <nav aria-label="Order pages" class="fleetbase-home-order-pages">
+            <button
+                type="button"
+                class="fleetbase-home-order-btn"
+                aria-disabled={{if (or this.load.isRunning this.hasError (not this.hasPreviousPage)) "true" "false"}}
+                {{on "click" (fn this.changePage -1)}}
+            >
+                Previous
+            </button>
+            <button
+                type="button"
+                class="fleetbase-home-order-btn"
+                aria-disabled={{if (or this.load.isRunning this.hasError (not this.hasNextPage)) "true" "false"}}
+                {{on "click" (fn this.changePage 1)}}
+            >
+                Next
+            </button>
+        </nav>
+    </footer>
+</section>
